@@ -1,0 +1,82 @@
+1. Project Title : MiniShell
+
+2. Name : Girish Iranna Nadakattin
+
+3. Start date : 25/12/2025
+
+4. End date : 09/01/2026
+
+5. Description: 
+        A MiniShell is a simplified implementation of a UNIX/Linux shell developed using the C programming language.
+    This project replicates the core functionalities of standard shells like bash, enabling users to execute commands, 
+    manage processes, handle signals, and perform job control.
+
+    The MiniShell provides:
+        ->A customizable command prompt.
+        ->Execution of internal and external commands.
+        ->Foreground and background process handling.
+        ->Job control using fg, bg, and jobs.
+        ->Signal handling for Ctrl+C and Ctrl+Z
+        ->Special shell variables such as $?, $$, and $SHELL
+        ->Pipe (|) functionality for inter-process communication
+
+
+    Key Features : 
+        ->Customizable shell prompt using PS1.
+        ->Execution of external commands using fork() and execvp().
+        ->Built-in commands: cd, pwd, exit.
+        ->Signal handling (SIGINT, SIGTSTP, SIGCHLD).
+        ->Background execution using & Job control using jobs, fg, and bg.
+        ->Pipe support for multiple commands.
+        ->Special shell variables ($?, $$, $SHELL).
+        ->Zombie process cleanup.
+
+
+    =>This project gives practical exposure to process management, signal handling, and inter-process communication in Linux.
+
+6.Sample Inputs and Outputs:
+----------------------------------------------------------------------------------------------------------------------------------------------
+Minishell$: PS1=red
+redPS1=Minishell$: 
+Minishell$: cd
+/home/redvenom/limodule/minishellMinishell$: pwd
+/home/redvenom/limodule/minishellMinishell$: ls -l
+total 56
+-rw-r--r-- 1 redvenom redvenom  1464 Jan  9 00:14 Documentation.txt
+-rwxr-xr-x 1 redvenom redvenom 26528 Jan  9 00:54 a.out
+-rw-r--r-- 1 redvenom redvenom  5455 Jan  9 00:53 commands.c
+-rw-r--r-- 1 redvenom redvenom  1151 Dec 29 00:19 ext_commands.txt
+-rw-r--r-- 1 redvenom redvenom  1157 Jan  6 00:01 header.h
+-rw-r--r-- 1 redvenom redvenom   229 Jan  9 00:20 main.c
+-rw-r--r-- 1 redvenom redvenom  1626 Jan  9 00:45 scaninput.c
+Minishell$: echo $?
+0
+Minishell$: sleep 10
+^Z
+Minishell$: echo $$
+2547
+Minishell$: jpbs    
+jpbs: command not found
+Minishell$: jobs
+[1]  Stopped  sleep 10
+Minishell$: fg
+sleep 10
+Minishell$: sleep 20
+^Z
+Minishell$: bg
+[1] sleep 20
+Minishell$: echo $SHELL
+/bin/bash
+Minishell$: ls | grep.c
+Minishell$: ls | grep .c
+Documentation.txt
+commands.c
+ext_commands.txt
+main.c
+scaninput.c
+Minishell$: ls | grep .c | wc
+      5       5      65
+Minishell$: exit
+redvenom@LAPTOP-K4A8GHJV:~/limodule/minishell$
+
+----------------------------------------------------------------------------------------------------------------------------------------------
